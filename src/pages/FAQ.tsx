@@ -206,26 +206,28 @@ const faqs = [
     q_en: 'What is the cheapest way to ship from China to Canada?',
     a_zh: (
       <>
-        <p>根据货物重量选择最省钱方式：</p>
+        <p>没有一个重量门槛能保证某种运输方式最便宜。请按同一批货物、同一加拿大目的地和同一送达范围比较书面总价。</p>
         <ul>
-          <li><strong>轻货（＜5 kg）</strong>：华人货代空运首重，通常比 DHL/FedEx 便宜 50%</li>
-          <li><strong>中货（5–100 kg）</strong>：空运拼邮或货代渠道，价格约 $6–12 CAD/kg</li>
-          <li><strong>重货（＞100 kg）</strong>：海运拼柜（LCL）最划算，可节省高达 60%</li>
-          <li><strong>整箱搬家货物</strong>：海运整柜（FCL）单价最低</li>
+          <li><strong>先量货物</strong>：记录每箱包装后的尺寸、实际重量和箱数，向货代确认体积重系数、进位和最低收费。</li>
+          <li><strong>同时询价</strong>：让适合承运该货物的空运、快递和海运渠道分别报价。海运拼箱需确认计费体积与最低计费量；整柜按柜报价，不能仅凭公斤数判断划算。</li>
+          <li><strong>统一比较范围</strong>：区分到港、到仓和到门；列明提货、清关服务、税费和末端派送是否包含，未说明的费用标为待确认。</li>
+          <li><strong>核对日期与时效</strong>：保留币种、报价日期和有效期，确认时效从何时算起、到哪一环节结束，是否包含清关和派送。</li>
         </ul>
-        <p>在 SaveShipCost 输入重量和目的城市，可一键对比所有渠道报价。</p>
+        <p>先用 SaveShipCost 筛选服务商，再请服务商按实际货物确认可用服务及最终总价。页面展示价格不等于实时确认的报价，也不保证固定比例的节省。</p>
+        <p>计费重参考：<a href="https://www.dhl.com/us-en/home/global-forwarding/freight-forwarding-education-center/calculating-chargeable-weights.html" target="_blank" rel="noopener noreferrer">DHL 计费重量说明</a>。</p>
       </>
     ),
     a_en: (
       <>
-        <p>The cheapest option depends on your shipment size:</p>
+        <p>No weight threshold guarantees the cheapest shipping method. Compare written totals for the same cargo, Canadian destination and delivery scope.</p>
         <ul>
-          <li><strong>Small parcels (&lt;5 kg)</strong>: Chinese freight forwarder air freight — up to 50% cheaper than DHL/FedEx</li>
-          <li><strong>Mid-size (5–100 kg)</strong>: Consolidated air freight, around $6–12 CAD/kg</li>
-          <li><strong>Heavy cargo (&gt;100 kg)</strong>: LCL sea freight (shared container) — saves up to 60% vs air</li>
-          <li><strong>Full household moves</strong>: FCL sea freight (full container load) offers the lowest per-kg rate</li>
+          <li><strong>Measure first</strong>: record each packed box’s dimensions, actual weight and the number of boxes. Confirm the volumetric divisor, rounding and minimum charge with the provider.</li>
+          <li><strong>Request alternatives</strong>: ask eligible air, courier and sea services for quotes. For LCL, confirm billable volume and minimum quantities. FCL is quoted per container, so kilograms alone do not determine value.</li>
+          <li><strong>Match the scope</strong>: distinguish port, warehouse and door delivery. Ask whether pickup, clearance services, taxes and final delivery are included; mark unspecified charges as awaiting confirmation.</li>
+          <li><strong>Check dates and timing</strong>: keep the currency, quote date and expiry. Confirm when the transit estimate starts and ends and whether it includes clearance and delivery.</li>
         </ul>
-        <p>Use SaveShipCost to compare live quotes from multiple providers. Cheapest shipping to Canada from China is usually sea freight for anything over 50 kg.</p>
+        <p>Use SaveShipCost to shortlist providers, then ask them to confirm available services and the final total for your cargo. Listed prices are not live confirmed quotes and do not guarantee a fixed percentage saving.</p>
+        <p>Chargeable weight reference: <a href="https://www.dhl.com/us-en/home/global-forwarding/freight-forwarding-education-center/calculating-chargeable-weights.html" target="_blank" rel="noopener noreferrer">DHL’s chargeable weight guide</a>.</p>
       </>
     ),
   },
@@ -316,7 +318,7 @@ const FAQ: React.FC = () => {
   const localized = lang === 'fr' || lang === 'es'
     ? faqTranslations[lang].map(([question, paragraphs], index) => ({
         question,
-        answer: <>{paragraphs.map(p => <p key={p}>{p}</p>)}{index === 2 && <p><a href="https://www.dhl.com/us-en/home/global-forwarding/freight-forwarding-education-center/calculating-chargeable-weights.html" target="_blank" rel="noopener noreferrer">{ui.reference}</a></p>}</>,
+        answer: <>{paragraphs.map(p => <p key={p}>{p}</p>)}{(index === 2 || index === 9) && <p><a href="https://www.dhl.com/us-en/home/global-forwarding/freight-forwarding-education-center/calculating-chargeable-weights.html" target="_blank" rel="noopener noreferrer">{ui.reference}</a></p>}</>,
       }))
     : faqs.map(item => ({question: lang === 'zh' ? item.q_zh : item.q_en, answer: lang === 'zh' ? item.a_zh : item.a_en}));
   return (
